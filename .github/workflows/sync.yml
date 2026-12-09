@@ -1,0 +1,37 @@
+name: sync
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch upstream README
+        run: node scripts/fetch-upstream.mjs
+
+      - name: Build index
+        run: node scripts/build-index.mjs
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "数据无变化"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore: sync public-apis $(date -u +%Y-%m-%d)"
+          git push

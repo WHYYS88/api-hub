@@ -1,0 +1,21 @@
+{
+  "name": "api-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把 public-apis 的 2600+ 公共 API 转成结构化 JSON，带 CLI 和 MCP server",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/fetch-upstream.mjs && node scripts/build-index.mjs",
+    "build": "node scripts/build-index.mjs",
+    "mcp": "node scripts/mcp-server.mjs",
+    "stats": "node bin/apis.mjs stats",
+    "search": "node bin/apis.mjs search"
+  },
+  "bin": {
+    "api-hub": "bin/apis.mjs"
+  },
+  "license": "MIT"
+}
